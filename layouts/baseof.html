@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ if .IsHome }}{{ site.Title }} · blog{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    {{ $host := (urls.Parse site.BaseURL).Host }}
+    <title>{{ if .IsHome }}{{ $host }}{{ else }}{{ .Title }} · {{ $host }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
     <link rel="canonical" href="{{ .Permalink }}" />
     {{ with site.Home.OutputFormats.Get "rss" }}
