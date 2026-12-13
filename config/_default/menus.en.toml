@@ -68,6 +68,11 @@
 # the copyright notice. Configure as per the main menu above.
 
 
+[[footer]]
+  name = "Privacy"
+  url = "https://barnes.biz/privacy"
+  weight = 10
+
 # [[footer]]
 #   name = "Tags"
 #   pageRef = "tags"
