@@ -12,5 +12,11 @@ enableEmoji = true
   filename = 'sitemap.xml'
   priority = 0.5
 
+[outputFormats.llms]
+  mediaType = "text/plain"
+  baseName = "llms"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ["HTML", "RSS"]
+  home = ["HTML", "RSS", "llms"]
