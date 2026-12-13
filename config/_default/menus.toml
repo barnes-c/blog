@@ -16,4 +16,14 @@
 [[footer]]
   name = "Privacy"
   url = "https://barnes.biz/privacy"
+  weight = 30
+
+[[footer]]
+  name = "security.txt"
+  url = "/.well-known/security.txt"
   weight = 10
+
+[[footer]]
+  name = "llms.txt"
+  url = "/llms.txt"
+  weight = 20

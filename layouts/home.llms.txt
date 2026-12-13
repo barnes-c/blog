@@ -1,0 +1,13 @@
+# {{ site.Title }} · blog
+
+> {{ site.Params.description }}
+
+## Posts
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{- end }}
+
+## Links
+
+- [barnes.biz](https://barnes.biz): about the author and contact
+- [RSS](https://blog.barnes.biz/index.xml): feed of all posts
