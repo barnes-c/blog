@@ -1,13 +1,13 @@
 ARG BUILDPLATFORM
 
 # The output is static HTML, so build natively and only copy into the target arch.
-FROM --platform=$BUILDPLATFORM ghcr.io/gohugoio/hugo:v0.169.0@sha256:a146e0639230bbc73358e6563240f0a6103466f0390b80a457c775068ec802a9 AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/gohugoio/hugo:v0.172.2@sha256:aa7978ae2fee64f9280de889c9a74ad79681e048c0ffdd0f55980375b4588275 AS build
 USER root
 WORKDIR /project
 COPY . .
 RUN hugo --minify --gc --panicOnWarning
 
-FROM ghcr.io/nginx/nginx-unprivileged:1.31-alpine@sha256:60214a103e6f38e953ff957f34b1f2e97a9db801ab2df3821da955d0fe6cadd6
+FROM ghcr.io/nginx/nginx-unprivileged:1.31-alpine@sha256:0f745d7ec5cb09d75655840bbb697623f07feff3a35c5d9125c2275639c5bf55
 
 ARG BUILD_TIMESTAMP="n/a"
 ARG COMMIT_HASH="n/a"
