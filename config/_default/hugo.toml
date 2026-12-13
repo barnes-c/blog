@@ -1,13 +1,8 @@
 baseURL = "https://blog.barnes.biz/"
-defaultContentLanguage = "en"
+title = "Christopher Barnes"
+locale = "en"
 enableRobotsTXT = true
-summaryLength = 0
-buildDrafts = false
-buildFuture = false
 enableEmoji = true
-
-[pagination]
-  pagerSize = 100
 
 [taxonomies]
   tag = "tags"

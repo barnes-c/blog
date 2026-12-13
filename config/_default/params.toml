@@ -1,3 +1,5 @@
+description = "Notes on homelabs, Kubernetes, networking, and whatever else I am building."
+
 [remark42]
   host = "https://comments.barnes.biz"
   siteID = "blog"
