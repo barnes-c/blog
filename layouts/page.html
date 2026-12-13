@@ -1,0 +1,22 @@
+{{ define "main" }}
+  <article>
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      {{ if eq .Section "posts" }}{{ partial "views.html" . }}{{ end }}
+      {{ range .GetTerms "tags" }}
+        · <a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>
+      {{ end }}
+    </p>
+    {{ if and (ne .Params.toc false) (ge (len .Fragments.HeadingsMap) 3) }}
+      <details class="toc">
+        <summary>contents</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+    {{ .Content }}
+  </article>
+  {{ if and (eq .Section "posts") (ne .Params.comments false) }}
+    {{ partial "comments.html" . }}
+  {{ end }}
+{{ end }}

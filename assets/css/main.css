@@ -1,0 +1,109 @@
+/* Same base as barnes.biz: system colours, monospace. */
+:root {
+  color-scheme: light dark;
+}
+body {
+  font: 1rem/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  max-width: 42rem;
+  margin: 10vh auto;
+  padding: 0 1.5rem;
+}
+a {
+  color: inherit;
+}
+header,
+footer,
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+header {
+  justify-content: space-between;
+  margin-bottom: 3rem;
+}
+footer {
+  gap: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  margin-top: 4rem;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-size: 1rem;
+  margin: 2rem 0 0.5rem;
+}
+h1 {
+  margin-top: 0;
+}
+p,
+ul,
+ol,
+pre,
+blockquote,
+table,
+figure {
+  margin: 0 0 1rem;
+}
+ul,
+ol {
+  padding-left: 1.5rem;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+code {
+  font: inherit;
+}
+pre {
+  overflow-x: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.25rem 1rem 0.25rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+hr {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  margin: 2rem 0;
+}
+.meta {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+.posts {
+  list-style: none;
+  padding: 0;
+}
+.posts li {
+  display: flex;
+  gap: 1rem;
+}
+.posts time {
+  flex: none;
+  opacity: 0.7;
+}
+.toc {
+  margin-bottom: 2rem;
+}
+.toc ul {
+  margin: 0;
+}
+#remark42 {
+  margin-top: 3rem;
+}
