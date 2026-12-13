@@ -1,6 +1,6 @@
 {{ $js := resources.Get "js/remark42.js" | minify | fingerprint "sha512" }}
-<div id="remark42"
+<section id="remark42"
   data-host="{{ site.Params.remark42.host }}"
   data-site-id="{{ site.Params.remark42.siteID }}"
-  data-url="{{ .Permalink }}"></div>
+  data-url="{{ .Permalink }}"></section>
 <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>

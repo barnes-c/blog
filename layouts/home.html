@@ -1,0 +1,4 @@
+{{ define "main" }}
+  <p>{{ site.Params.description }}</p>
+  {{ partial "post-list.html" (where site.RegularPages "Section" "posts") }}
+{{ end }}

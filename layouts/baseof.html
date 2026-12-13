@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ if .IsHome }}{{ site.Title }} · blog{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+    <link rel="canonical" href="{{ .Permalink }}" />
+    {{ with site.Home.OutputFormats.Get "rss" }}
+      <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}" />
+    {{ end }}
+    {{ $css := resources.Get "css/main.css" | minify | fingerprint "sha512" }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+    {{ partial "analytics.html" . }}
+  </head>
+  <body>
+    <header>
+      <a href="{{ "/" | relURL }}">{{ site.Title }} / blog</a>
+      <nav>
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}">{{ .Name | lower }}</a>
+        {{ end }}
+      </nav>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer>
+      <a href="https://barnes.biz">barnes.biz</a>
+      {{ range site.Menus.footer }}
+        · <a href="{{ .URL }}">{{ .Name | lower }}</a>
+      {{ end }}
+    </footer>
+  </body>
+</html>
