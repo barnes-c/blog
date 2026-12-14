@@ -3,5 +3,14 @@
     "extends": [
         "github>barnes-c/renovate-config"
     ],
-    "minimumReleaseAge": "3 days"
+    "minimumReleaseAge": "3 days",
+    "packageRules": [
+        {
+            "description": "master deploys straight to blog.barnes.biz; the Hugo build with --panicOnWarning gates the merge.",
+            "matchUpdateTypes": [
+                "minor"
+            ],
+            "automerge": true
+        }
+    ]
 }
