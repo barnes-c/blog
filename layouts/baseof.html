@@ -7,6 +7,9 @@
     <title>{{ if .IsHome }}{{ $host }}{{ else }}{{ .Title }} · {{ $host }}{{ end }}</title>
     <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
     <link rel="canonical" href="{{ .Permalink }}" />
+    <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32" />
+    <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />
     {{ with site.Home.OutputFormats.Get "rss" }}
       <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}" />
     {{ end }}
