@@ -1,7 +1,7 @@
 ARG BUILDPLATFORM
 
 # The output is static HTML, so build natively and only copy into the target arch.
-FROM --platform=$BUILDPLATFORM ghcr.io/gohugoio/hugo:v0.173.0@sha256:2999045be0c79080ea9a748daa946ef422350040b91e5c1af5c7330763100250 AS build
+FROM --platform=$BUILDPLATFORM ghcr.io/gohugoio/hugo:v0.173.1@sha256:de8d15c3cdc2b0b595e83231d8d0bc4ca741516e57fdd5c41a0988ab258ae227 AS build
 USER root
 WORKDIR /project
 COPY . .
